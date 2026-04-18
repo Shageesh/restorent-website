@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hindusthan Canteen — Malumichampatti</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --saffron: #E8630A;
+    --deep: #1A0F00;
+    --cream: #FDF6EC;
+    --gold: #C9962A;
+    --muted: #7A6652;
+    --warm: #F5E8D4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(26,15,0,0.92);
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; color: var(--cream); letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--saffron); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(253,246,236,0.7); font-size: 13px; text-decoration: none;
+    letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--saffron); }
+  .nav-cta {
+    padding: 9px 22px; background: var(--saffron); color: white;
+    border: none; border-radius: 2px; font-size: 13px; font-family: 'DM Sans', sans-serif;
+    font-weight: 500; letter-spacing: 0.05em; cursor: pointer;
+    text-transform: uppercase; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #c4540a; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; position: relative; overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--saffron) 0, var(--saffron) 1px,
+      transparent 0, transparent 50%
+    );
+    background-size: 24px 24px;
+  }
+  .hero-left {
+    padding: 140px 64px 80px;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--saffron); font-weight: 500; margin-bottom: 28px;
+  }
+  .hero-tag::before {
+    content: ''; width: 28px; height: 1px; background: var(--saffron);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.1; color: var(--cream);
+    margin-bottom: 24px;
+  }
+  .hero h1 em { color: var(--saffron); font-style: italic; }
+  .hero-desc {
+    font-size: 15px; line-height: 1.8; color: rgba(253,246,236,0.6);
+    max-width: 420px; margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    padding: 14px 32px; background: var(--saffron); color: white;
+    border: none; border-radius: 2px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+    font-weight: 500; cursor: pointer; letter-spacing: 0.04em;
+    text-decoration: none; transition: background 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #c4540a; }
+  .btn-outline {
+    padding: 14px 32px; background: transparent; color: var(--cream);
+    border: 1px solid rgba(253,246,236,0.3); border-radius: 2px;
+    font-size: 14px; font-family: 'DM Sans', sans-serif; font-weight: 500;
+    cursor: pointer; letter-spacing: 0.04em; text-decoration: none;
+    display: inline-block; transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--saffron); color: var(--saffron); }
+
+  .hero-right {
+    position: relative; height: 100vh; overflow: hidden;
+  }
+  .hero-img-stack {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-plate {
+    width: 420px; height: 420px; border-radius: 50%;
+    background: linear-gradient(135deg, #2a1a08 0%, #3d2510 50%, #2a1a08 100%);
+    border: 1px solid rgba(201,150,42,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 120px; position: relative;
+  }
+  .hero-plate::before {
+    content: '';
+    position: absolute; inset: -20px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,150,42,0.1);
+  }
+  .hero-plate::after {
+    content: '';
+    position: absolute; inset: -40px;
+    border-radius: 50%;
+    border: 1px dashed rgba(201,150,42,0.08);
+  }
+  .stats-strip {
+    position: absolute; bottom: 60px; left: 64px; right: 0;
+    display: flex; gap: 40px; z-index: 3;
+  }
+  .stat { }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; color: var(--cream); font-weight: 700;
+  }
+  .stat-num span { color: var(--saffron); }
+  .stat-label { font-size: 11px; color: rgba(253,246,236,0.5); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+
+  /* ABOUT STRIP */
+  .about-strip {
+    background: var(--saffron);
+    padding: 20px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap;
+  }
+  .strip-item { display: flex; align-items: center; gap: 10px; color: white; }
+  .strip-icon { font-size: 18px; }
+  .strip-text { font-size: 13px; font-weight: 500; letter-spacing: 0.02em; }
+
+  /* MENU */
+  .section { padding: 100px 48px; }
+  .section-header { text-align: center; margin-bottom: 64px; }
+  .section-tag {
+    display: inline-block; font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--saffron); font-weight: 500; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px); line-height: 1.15; color: var(--deep);
+  }
+  .section-title em { font-style: italic; color: var(--saffron); }
+
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px; background: rgba(26,15,0,0.08);
+  }
+  .menu-card {
+    background: var(--cream); padding: 36px 32px;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .menu-card:hover { background: var(--warm); }
+  .menu-card-tag {
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--saffron); font-weight: 500; margin-bottom: 14px;
+  }
+  .menu-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; margin-bottom: 10px; color: var(--deep);
+  }
+  .menu-card p {
+    font-size: 13px; line-height: 1.7; color: var(--muted); margin-bottom: 20px;
+  }
+  .menu-price {
+    font-size: 18px; font-weight: 500; color: var(--deep);
+  }
+  .menu-price span { color: var(--saffron); }
+  .menu-emoji {
+    position: absolute; top: 28px; right: 28px;
+    font-size: 36px; opacity: 0.15;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .menu-card:hover .menu-emoji { opacity: 0.35; transform: scale(1.1) rotate(-5deg); }
+
+  /* EXPERIENCE */
+  .experience {
+    background: var(--deep);
+    padding: 100px 48px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .exp-left { }
+  .exp-left .section-tag { display: block; margin-bottom: 16px; }
+  .exp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px); color: var(--cream); line-height: 1.2; margin-bottom: 24px;
+  }
+  .exp-title em { color: var(--saffron); font-style: italic; }
+  .exp-desc { font-size: 15px; line-height: 1.8; color: rgba(253,246,236,0.6); margin-bottom: 40px; }
+  .exp-features { display: flex; flex-direction: column; gap: 20px; }
+  .exp-feature { display: flex; gap: 16px; align-items: flex-start; }
+  .exp-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--saffron); flex-shrink: 0; margin-top: 6px;
+  }
+  .exp-feat-text h4 { font-size: 14px; font-weight: 500; color: var(--cream); margin-bottom: 4px; }
+  .exp-feat-text p { font-size: 13px; color: rgba(253,246,236,0.5); line-height: 1.6; }
+  .exp-right { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .exp-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(253,246,236,0.06);
+    padding: 32px 24px; text-align: center;
+  }
+  .exp-box-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px; color: var(--saffron); margin-bottom: 8px;
+  }
+  .exp-box-label { font-size: 12px; color: rgba(253,246,236,0.5); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* REVIEWS */
+  .reviews { background: var(--warm); padding: 100px 48px; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .review-card {
+    background: var(--cream); padding: 32px 28px;
+    border-radius: 2px;
+    border-top: 3px solid var(--saffron);
+  }
+  .stars { color: var(--gold); font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+  .review-text { font-size: 14px; line-height: 1.8; color: var(--muted); margin-bottom: 20px; font-style: italic; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-av {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--saffron); display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500; color: white;
+  }
+  .review-name { font-size: 13px; font-weight: 500; color: var(--deep); }
+  .review-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .rating-summary {
+    text-align: center; padding: 48px;
+    background: var(--deep); color: var(--cream);
+    border-radius: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .big-rating {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px; color: var(--saffron); line-height: 1; margin-bottom: 8px;
+  }
+  .big-stars { font-size: 22px; color: var(--gold); letter-spacing: 4px; margin-bottom: 8px; }
+  .rating-label { font-size: 13px; color: rgba(253,246,236,0.6); letter-spacing: 0.06em; }
+
+  /* CONTACT */
+  .contact {
+    padding: 100px 48px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+  .contact-left .section-tag { display: block; margin-bottom: 16px; }
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 42px); color: var(--deep); margin-bottom: 32px; line-height: 1.2;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 28px; }
+  .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+  .contact-icon {
+    width: 44px; height: 44px; background: var(--warm);
+    border-radius: 2px; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .contact-item-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 500; margin-bottom: 4px; }
+  .contact-item-val { font-size: 15px; color: var(--deep); font-weight: 500; }
+  .contact-item-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  .contact-right {
+    background: var(--deep); padding: 48px 40px; border-radius: 2px;
+  }
+  .contact-right h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; color: var(--cream); margin-bottom: 28px;
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(253,246,236,0.5); font-weight: 500; margin-bottom: 8px; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; padding: 12px 16px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(253,246,236,0.12);
+    border-radius: 2px; color: var(--cream);
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--saffron); }
+  .form-group textarea { min-height: 100px; resize: vertical; }
+  .form-group select option { background: var(--deep); }
+  .form-submit {
+    width: 100%; padding: 14px; background: var(--saffron); color: white;
+    border: none; border-radius: 2px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+    font-weight: 500; cursor: pointer; letter-spacing: 0.04em; text-transform: uppercase;
+    transition: background 0.2s; margin-top: 8px;
+  }
+  .form-submit:hover { background: #c4540a; }
+
+  /* MAP SECTION */
+  .map-section { background: var(--warm); padding: 64px 48px; }
+  .map-inner {
+    background: rgba(26,15,0,0.06); border-radius: 2px;
+    padding: 32px; display: flex; gap: 32px; align-items: center;
+    flex-wrap: wrap;
+  }
+  .map-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; margin-bottom: 8px;
+  }
+  .map-text p { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 380px; }
+  .map-link {
+    margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--saffron); font-weight: 500;
+    text-decoration: none; letter-spacing: 0.04em;
+  }
+  .map-code {
+    font-size: 13px; color: var(--muted); margin-top: 6px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep); padding: 48px 48px 32px;
+    display: flex; flex-direction: column; gap: 32px;
+  }
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 32px;
+  }
+  .footer-brand .nav-logo { font-size: 22px; }
+  .footer-brand p {
+    font-size: 13px; color: rgba(253,246,236,0.4); margin-top: 10px; max-width: 280px; line-height: 1.7;
+  }
+  .footer-links h4 {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(253,246,236,0.5); font-weight: 500; margin-bottom: 16px;
+  }
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { font-size: 13px; color: rgba(253,246,236,0.6); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--saffron); }
+  .footer-bottom {
+    border-top: 1px solid rgba(253,246,236,0.08); padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: 12px; color: rgba(253,246,236,0.3); }
+  .footer-phone {
+    font-size: 13px; color: var(--saffron); font-weight: 500; text-decoration: none;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * {
+    opacity: 0; animation: fadeUp 0.7s ease forwards;
+  }
+  .hero-tag { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.25s; }
+  .hero-desc { animation-delay: 0.4s; }
+  .hero-actions { animation-delay: 0.55s; }
+  .stats-strip { animation-delay: 0.7s; opacity: 0; animation: fadeUp 0.7s ease 0.7s forwards; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 120px 24px 60px; }
+    .hero-right { height: 280px; }
+    .hero-plate { width: 220px; height: 220px; font-size: 60px; }
+    .stats-strip { left: 24px; bottom: 20px; gap: 24px; }
+    .about-strip { padding: 20px 24px; }
+    .section { padding: 64px 24px; }
+    .experience { grid-template-columns: 1fr; padding: 64px 24px; gap: 48px; }
+    .contact { grid-template-columns: 1fr; padding: 64px 24px; gap: 48px; }
+    .map-section { padding: 48px 24px; }
+    footer { padding: 48px 24px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Hindustan<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:08217016426" class="nav-cta">Call Now</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-left">
+    <div class="hero-tag">Est. Malumichampatti</div>
+    <h1>Honest Food,<br><em>Heartfelt</em><br>Flavours</h1>
+    <p class="hero-desc">A beloved neighbourhood canteen serving freshly prepared South Indian meals every day. Affordable, wholesome, and made with love — right off Hindusthan College Road.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">View Menu</a>
+      <a href="#contact" class="btn-outline">Find Us</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-stack">
+      <div class="hero-plate">🍛</div>
+    </div>
+  </div>
+  <div class="stats-strip">
+    <div class="stat">
+      <div class="stat-num">4.8<span>★</span></div>
+      <div class="stat-label">Google Rating</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">₹<span>200</span></div>
+      <div class="stat-label">Max per person</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6<span>+</span></div>
+      <div class="stat-label">Happy reviews</div>
+    </div>
+  </div>
+</section>
+
+<div class="about-strip">
+  <div class="strip-item"><span class="strip-icon">🕐</span><span class="strip-text">Open Daily</span></div>
+  <div class="strip-item"><span class="strip-icon">🍽️</span><span class="strip-text">Dine In Available</span></div>
+  <div class="strip-item"><span class="strip-icon">💰</span><span class="strip-text">₹1–₹200 Per Person</span></div>
+  <div class="strip-item"><span class="strip-icon">📍</span><span class="strip-text">Malumichampatti, Tamil Nadu</span></div>
+  <div class="strip-item"><span class="strip-icon">📞</span><span class="strip-text">082170 16426</span></div>
+</div>
+
+<section class="section" id="menu">
+  <div class="section-header">
+    <div class="section-tag">Our Menu</div>
+    <h2 class="section-title">Simple Meals,<br><em>Big Satisfaction</em></h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-card-tag">Morning Tiffin</div>
+      <h3>Idli & Sambar</h3>
+      <p>Soft steamed rice cakes served with freshly made sambar and coconut chutney.</p>
+      <div class="menu-price">From <span>₹30</span></div>
+      <div class="menu-emoji">🍚</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-tag">Breakfast</div>
+      <h3>Dosa Varieties</h3>
+      <p>Crispy plain dosa, masala dosa, and onion dosa — served with sambar & chutneys.</p>
+      <div class="menu-price">From <span>₹40</span></div>
+      <div class="menu-emoji">🥞</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-tag">Lunch Special</div>
+      <h3>Full Meals Thali</h3>
+      <p>Unlimited rice with dal, sambar, rasam, kootu, papad, and pickle. Complete satisfaction.</p>
+      <div class="menu-price">From <span>₹80</span></div>
+      <div class="menu-emoji">🍛</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-tag">Evening Snack</div>
+      <h3>Pongal & Vada</h3>
+      <p>Warm, aromatic ven pongal paired with crispy medu vada and fresh chutney.</p>
+      <div class="menu-price">From <span>₹50</span></div>
+      <div class="menu-emoji">🫕</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-tag">Rice</div>
+      <h3>Variety Rice</h3>
+      <p>Lemon rice, tamarind rice, coconut rice, and tomato rice — flavourful and filling.</p>
+      <div class="menu-price">From <span>₹60</span></div>
+      <div class="menu-emoji">🍱</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-tag">Beverages</div>
+      <h3>Tea & Coffee</h3>
+      <p>Freshly brewed filter coffee and hot tea — the perfect start or end to any meal.</p>
+      <div class="menu-price">From <span>₹15</span></div>
+      <div class="menu-emoji">☕</div>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="about">
+  <div class="exp-left">
+    <span class="section-tag">Why Choose Us</span>
+    <h2 class="exp-title">A Canteen That<br>Feels Like <em>Home</em></h2>
+    <p class="exp-desc">We're not a fancy restaurant — we're the place students, workers, and families come to every day for a warm, filling, affordable meal that never disappoints.</p>
+    <div class="exp-features">
+      <div class="exp-feature">
+        <div class="exp-dot"></div>
+        <div class="exp-feat-text">
+          <h4>Fresh Every Day</h4>
+          <p>All dishes are prepared fresh daily. No preservatives, no shortcuts — just honest cooking.</p>
+        </div>
+      </div>
+      <div class="exp-feature">
+        <div class="exp-dot"></div>
+        <div class="exp-feat-text">
+          <h4>Unbeatable Value</h4>
+          <p>A complete, satisfying meal for under ₹200. Budget-friendly without compromising on taste.</p>
+        </div>
+      </div>
+      <div class="exp-feature">
+        <div class="exp-dot"></div>
+        <div class="exp-feat-text">
+          <h4>Neighbourhood Warmth</h4>
+          <p>Friendly service, familiar faces, and a relaxed atmosphere that makes you feel welcome.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="exp-right">
+    <div class="exp-box">
+      <div class="exp-box-num">4.8</div>
+      <div class="exp-box-label">Google Rating</div>
+    </div>
+    <div class="exp-box">
+      <div class="exp-box-num">₹200</div>
+      <div class="exp-box-label">Max Per Person</div>
+    </div>
+    <div class="exp-box">
+      <div class="exp-box-num">100%</div>
+      <div class="exp-box-label">Veg Friendly</div>
+    </div>
+    <div class="exp-box">
+      <div class="exp-box-num">Daily</div>
+      <div class="exp-box-label">Fresh Cooking</div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="section-header">
+    <div class="section-tag">Guest Reviews</div>
+    <h2 class="section-title">What People Are <em>Saying</em></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="rating-summary">
+      <div class="big-rating">4.8</div>
+      <div class="big-stars">★★★★★</div>
+      <div class="rating-label">Based on 6 Google Reviews</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Dine in experience was excellent. The food is fresh and the portions are very generous for the price. Great spot near the college."</p>
+      <div class="review-author">
+        <div class="review-av">SR</div>
+        <div>
+          <div class="review-name">Selvendran Rama</div>
+          <div class="review-date">A year ago · Dine in</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Really enjoyed the meal here. Affordable prices, tasty home-style food and quick service. Perfect for a quick lunch break."</p>
+      <div class="review-author">
+        <div class="review-av">DM</div>
+        <div>
+          <div class="review-name">Dhanush Manikandan S</div>
+          <div class="review-date">A year ago · Dine in</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Great value for money. ₹1–₹200 per person and you leave completely full. Highly recommend to anyone in Malumichampatti."</p>
+      <div class="review-author">
+        <div class="review-av">MD</div>
+        <div>
+          <div class="review-name">Moses Devaprasanna</div>
+          <div class="review-date">2 weeks ago · Local Guide</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-left">
+    <span class="section-tag">Get In Touch</span>
+    <h2 class="contact-title">Visit Us or Give Us a Call</h2>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-item-title">Address</div>
+          <div class="contact-item-val">Hindusthan College Rd</div>
+          <div class="contact-item-sub">Malumichampatti, Tamil Nadu 641032</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-item-title">Phone</div>
+          <div class="contact-item-val">082170 16426</div>
+          <div class="contact-item-sub">Call us for orders or enquiries</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💰</div>
+        <div>
+          <div class="contact-item-title">Price Range</div>
+          <div class="contact-item-val">₹1 – ₹200 per person</div>
+          <div class="contact-item-sub">Budget-friendly meals for everyone</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🍽️</div>
+        <div>
+          <div class="contact-item-title">Service</div>
+          <div class="contact-item-val">Dine In</div>
+          <div class="contact-item-sub">Walk in anytime — we're open daily</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <h3>Send a Message</h3>
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" placeholder="Enter your name">
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="+91 00000 00000">
+    </div>
+    <div class="form-group">
+      <label>Enquiry Type</label>
+      <select>
+        <option>General Enquiry</option>
+        <option>Bulk Order</option>
+        <option>Feedback</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Write your message here..."></textarea>
+    </div>
+    <button class="form-submit">Send Message</button>
+  </div>
+</section>
+
+<div class="map-section">
+  <div class="map-inner">
+    <div style="font-size:48px;">🗺️</div>
+    <div class="map-text">
+      <h3>Find Us on the Map</h3>
+      <p>We're located on Hindusthan College Road, Malumichampatti — easy to find, close to the college campus.</p>
+      <p class="map-code">Plus Code: VXVW+QP, Malumichampatti, Tamil Nadu</p>
+      <a href="https://maps.google.com/?q=Hindusthan+College+Rd,+Malumichampatti,+Tamil+Nadu+641032" target="_blank" class="map-link">Open in Google Maps →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo">Hindustan<span style="color:var(--saffron)">.</span></div>
+      <p>A neighbourhood canteen on Hindusthan College Road, Malumichampatti — serving honest, affordable South Indian food every day.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:08217016426">082170 16426</a></li>
+        <li><a href="#">Malumichampatti, TN 641032</a></li>
+        <li><a href="#">Dine In · Open Daily</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Hindustan Canteen, Malumichampatti. All rights reserved.</p>
+    <a href="tel:08217016426" class="footer-phone">📞 082170 16426</a>
+  </div>
+</footer>
+
+</body>
+</html>
